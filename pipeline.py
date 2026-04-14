@@ -1,0 +1,34 @@
+import pandas as pd
+
+# Load dataset
+df = pd.read_csv('titanic_synthetic.csv')
+
+# Inspect structure
+print(df.info())
+print(df.head())
+# Handle missing values
+df['Age'] = df['Age'].fillna(df['Age'].median())
+df['Embarked'] = df['Embarked'].fillna(df['Embarked'].mode()[0])
+
+# Encode categorical data
+df = pd.get_dummies(df, columns=['Sex', 'Embarked'], drop_first=True)
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Analyze distributions
+sns.histplot(df['Fare'])
+plt.title("Fare Distribution")
+plt.show()
+
+# Analyze relationships
+print(df.corr()['Survived'])
+sns.histplot(df['Fare'], kde=True)
+plt.title('Distribution of Passenger Fare')
+plt.show()
+
+# 2. Analyze Relationships (Correlation with Survived)
+# Note: We drop PassengerId as it's just an index and not a feature
+numeric_df = df.drop(columns=['PassengerId'])
+correlation = numeric_df.corr()
+print("\nCorrelation with Survived:")
+print(correlation['Survived'].sort_values(ascending=False))
