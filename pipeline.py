@@ -46,3 +46,12 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 model = RandomForestClassifier(n_estimators=100)
 model.fit(X_train, y_train)
 print("\nModel Training: RandomForest model trained.")
+from sklearn.metrics import accuracy_score, classification_report
+
+# Predictions
+y_pred = model.predict(X_test)
+
+# Results
+print("\nModel Evaluation:")
+print(f"Accuracy Score: {accuracy_score(y_test, y_pred)}")
+print(classification_report(y_test, y_pred))
