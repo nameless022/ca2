@@ -32,3 +32,5 @@ numeric_df = df.drop(columns=['PassengerId'])
 correlation = numeric_df.corr()
 print("\nCorrelation with Survived:")
 print(correlation['Survived'].sort_values(ascending=False))
+df['FamilySize'] = (df['Fare'] / 10).astype(int) + 1 
+print("\nFeature Engineering: Added 'FamilySize' column.")
